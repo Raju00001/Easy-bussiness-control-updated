@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- মোবাইলে অ্যাপের মতো ফিক্সড রাখার জন্য Viewport আপডেট -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f5f5f7" id="meta-theme-color">
+    <title>Easy Business Control</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <h1>Business Control</h1>
+            <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
+        </div>
+    </header>
+
+    <input type="file" id="update-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarUpdate(event)">
+
+    <main class="container">
+        
+        <div class="segmented-control">
+            <button class="tab-btn active" onclick="switchTab('sell')">দৈনিক বিক্রি</button>
+            <button class="tab-btn" onclick="switchTab('customer')">বাকী কাস্টমার</button>
+        </div>
+
+        <!-- SELL TAB -->
+        <div id="sell-tab" class="tab-content active">
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-title">চলতি মাসের বিক্রি</div>
+                    <div class="stat-amount apple-blue-text" id="monthly-sell-total">৳0</div>
+                </div>
+            </div>
+
+            <div id="monthly-history-container" class="history-section apple-blue-border" style="display: none;">
+                <div class="history-title apple-blue-text">পূর্বের মাসের হিসাব</div>
+                <div id="monthly-history-list"></div>
+            </div>
+
+            <div class="quick-add-box">
+                <div class="quick-add-title">নতুন সেল এন্ট্রি</div>
+                <div class="input-group">
+                    <input type="date" id="sell-date">
+                    <input type="text" id="sell-item" placeholder="কী বিক্রি হলো?" autocomplete="off">
+                    <input type="number" id="sell-price" placeholder="কত টাকা? (৳)">
+                    <button class="add-btn primary-btn" onclick="addSellItem()">যোগ করুন</button>
+                </div>
+            </div>
+
+            <div id="days-container"></div>
+        </div>
+
+        <!-- CUSTOMER TAB -->
+        <div id="customer-tab" class="tab-content">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-title">মার্কেটে মোট বকেয়া</div>
+                    <div class="stat-amount apple-red-text" id="total-market-due">৳0</div>
+                </div>
+            </div>
+
+            <div class="customer-action-bar">
+                <div class="search-box">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+                    <input type="text" id="search-cust" placeholder="খুঁজুন..." onkeyup="searchCustomers()">
+                </div>
+                <button class="add-btn success-btn" onclick="openAddCustomerModal()">+ নতুন</button>
+            </div>
+
+            <div class="customer-grid" id="customer-container"></div>
+            <div id="no-customer-msg" class="empty-state" style="display: none;">কোনো Customer পাওয়া যায়নি।</div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="password-modal" class="modal">
+        <div class="modal-content" style="max-width: 320px;">
+            <button class="close-modal" onclick="closeModal('password-modal')">&times;</button>
+            <h2>ডিলিট নিশ্চিত করুন</h2>
+            <p class="modal-subtitle">অ্যাক্সেসের জন্য পাসওয়ার্ড প্রয়োজন।</p>
+            <div class="input-group" style="flex-direction: column;">
+                <input type="password" id="del-password" placeholder="পাসওয়ার্ড (Demo: 1234)">
+                <button class="add-btn danger-btn" onclick="confirmDelete()" style="width: 100%;">নিশ্চিত করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-cust-modal" class="modal">
+        <div class="modal-content" style="max-width: 360px;">
+            <button class="close-modal" onclick="closeModal('add-cust-modal')">&times;</button>
+            <h2 style="text-align: center;">নতুন কাস্টমার</h2>
+            
+            <div class="avatar-upload-box" onclick="document.getElementById('new-cust-img').click()">
+                <img id="new-cust-preview" src="" style="display:none;">
+                <div id="new-cust-placeholder">
+                    <div style="font-size: 24px; margin-bottom: 4px;">📷</div>
+                    <div>ছবি দিন</div>
+                </div>
+            </div>
+            <input type="file" id="new-cust-img" accept="image/*" style="display:none;" onchange="handleNewCustImage(event)">
+
+            <div class="input-group" style="flex-direction: column;">
+                <input type="text" id="new-cust-name" placeholder="কাস্টমারের নাম">
+                <input type="text" id="new-cust-phone" placeholder="মোবাইল নাম্বার">
+                <button class="add-btn primary-btn" onclick="saveNewCustomer()" style="width: 100%; margin-top: 10px;">সেভ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="due-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('due-modal')">&times;</button>
+            <h2 id="modal-cust-name" style="margin-bottom: 5px;">Customer Name</h2>
+            <p class="modal-subtitle" style="margin-bottom: 20px;">হিসাব পরিচালনা করুন</p>
+            
+            <div id="cleared-history-container" style="display: none;">
+                <div class="history-section" id="cleared-history-list"></div>
+            </div>
+
+            <div class="action-section due-bg">
+                <div class="section-label apple-red-text">নতুন বাকী যোগ করুন</div>
+                <div class="input-group modal-grid">
+                    <input type="date" id="due-date" class="full-width">
+                    <input type="text" id="due-item-name" placeholder="কী কিনলো? (ঐচ্ছিক)" autocomplete="off">
+                    <input type="number" id="due-amount" placeholder="টাকা">
+                    <button class="add-btn danger-btn full-width" onclick="addDue()">যোগ করুন</button>
+                </div>
+            </div>
+
+            <div class="action-section deposit-bg">
+                <div class="section-label apple-green-text">টাকা জমা দিন (Payment)</div>
+                <div class="input-group modal-grid">
+                    <input type="date" id="deposit-date" class="full-width">
+                    <input type="number" id="deposit-amount" placeholder="জমা (৳)">
+                    <button class="add-btn success-btn" onclick="payDue()">জমা দিন</button>
+                </div>
+            </div>
+
+            <div class="due-list" id="due-history"></div>
+            
+            <div class="modal-footer">
+                <span class="footer-label">বর্তমান বাকী:</span>
+                <span id="modal-total-due" class="footer-amount apple-red-text">৳0</span>
+            </div>
+
+            <button id="clear-due-btn" class="add-btn clear-btn" onclick="clearCustomerAccount()">সম্পূর্ণ হিসাব ক্লিয়ার করুন</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

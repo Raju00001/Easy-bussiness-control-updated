@@ -1,0 +1,135 @@
+:root {
+    --apple-bg: #f5f5f7; --apple-surface: #ffffff; --apple-text: #1d1d1f; 
+    --apple-text-muted: #86868b; --apple-border: #d2d2d7; --apple-input-bg: #f5f5f7; 
+    --apple-blue: #0071e3; --apple-blue-hover: #0077ed; --apple-red: #e30000; 
+    --apple-green: #00a651; --apple-header-bg: rgba(255, 255, 255, 0.72); 
+    --apple-shadow: 0 4px 12px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.08); 
+    --apple-radius: 18px; 
+    --apple-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "Noto Sans Bengali";
+}
+
+body.dark-mode {
+    --apple-bg: #000000; --apple-surface: #1c1c1e; --apple-text: #f5f5f7; 
+    --apple-text-muted: #86868b; --apple-border: #38383a; --apple-input-bg: #2c2c2e; 
+    --apple-blue: #2997ff; --apple-blue-hover: #31a1ff; --apple-red: #ff3b30; 
+    --apple-green: #30d158; --apple-header-bg: rgba(29, 29, 31, 0.72); 
+    --apple-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+* { 
+    box-sizing: border-box; margin: 0; padding: 0; font-family: var(--apple-font); 
+    -webkit-font-smoothing: antialiased; 
+    -webkit-tap-highlight-color: transparent; /* Removes blue tap flash on mobile */
+}
+
+/* Hide scrollbar for native app feel */
+::-webkit-scrollbar { width: 0px; background: transparent; }
+
+body { background-color: var(--apple-bg); color: var(--apple-text); padding-bottom: env(safe-area-inset-bottom, 60px); transition: background-color 0.3s; }
+
+.header { 
+    background: var(--apple-header-bg); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--apple-border);
+}
+.header-content { max-width: 850px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+.header h1 { font-size: 21px; font-weight: 600; letter-spacing: -0.5px;}
+.theme-toggle-btn { background: none; border: none; font-size: 22px; cursor: pointer; transition: transform 0.2s; }
+.theme-toggle-btn:active { transform: scale(0.8); }
+
+.container { max-width: 850px; margin: 20px auto; padding: 0 16px; }
+
+/* Tabs */
+.segmented-control { display: flex; background: var(--apple-input-bg); padding: 4px; border-radius: 12px; margin-bottom: 24px; border: 1px solid var(--apple-border); }
+.tab-btn { flex: 1; padding: 10px; background: transparent; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; color: var(--apple-text); transition: 0.3s; }
+.tab-btn.active { background: var(--apple-surface); box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-weight: 600; transform: scale(1.02); }
+
+/* Smooth Tab Animation */
+@keyframes tabSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: tabSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Stats */
+.stats-container { display: flex; gap: 15px; margin-bottom: 24px; }
+.stat-card { flex: 1; background: var(--apple-surface); border-radius: var(--apple-radius); padding: 20px; box-shadow: var(--apple-shadow); text-align: center; border: 1px solid var(--apple-border); }
+.stat-title { font-size: 12px; font-weight: 600; color: var(--apple-text-muted); text-transform: uppercase; margin-bottom: 8px;}
+.stat-amount { font-size: 32px; font-weight: 700; letter-spacing: -1px; }
+
+.apple-blue-text { color: var(--apple-blue); } .apple-red-text { color: var(--apple-red); } .apple-green-text { color: var(--apple-green); }
+
+/* Inputs & Buttons */
+.input-group { display: flex; flex-wrap: wrap; gap: 12px; }
+.input-group input { 
+    flex: 1; min-width: 120px; padding: 14px 16px; border: 1px solid var(--apple-border); 
+    border-radius: 14px; outline: none; font-size: 16px; /* 16px prevents iOS Auto Zoom */
+    background: var(--apple-input-bg); color: var(--apple-text); transition: all 0.2s; -webkit-appearance: none;
+}
+.input-group input:focus { border-color: var(--apple-blue); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2); background: var(--apple-surface); }
+
+.add-btn { 
+    padding: 14px 20px; border-radius: 980px; border: none; font-size: 15px; font-weight: 600; 
+    cursor: pointer; transition: transform 0.15s, opacity 0.2s; color: white; text-align: center;
+}
+.add-btn:active { transform: scale(0.95); opacity: 0.8; }
+.primary-btn { background: var(--apple-blue); } .danger-btn { background: var(--apple-red); } .success-btn { background: var(--apple-green); }
+
+/* Cards */
+.quick-add-box, .day-card { background: var(--apple-surface); padding: 20px; border-radius: var(--apple-radius); box-shadow: var(--apple-shadow); margin-bottom: 24px; border: 1px solid var(--apple-border); }
+.day-card { padding: 0; overflow: hidden; }
+.quick-add-title { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--apple-text); }
+.day-header { background: var(--apple-input-bg); padding: 16px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--apple-border); font-weight: 600; }
+.item-list { padding: 8px 16px; }
+.item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--apple-border); }
+.item-row:last-child { border-bottom: none; }
+.del-icon-btn { background: none; border: none; color: var(--apple-text-muted); font-size: 18px; padding: 5px; }
+
+/* Grid */
+.customer-action-bar { display: flex; gap: 12px; margin-bottom: 20px; }
+.search-box { flex: 1; position: relative; }
+.search-box input { width: 100%; padding: 14px 14px 14px 40px; border-radius: 980px; }
+.search-icon { position: absolute; left: 16px; top: 16px; color: var(--apple-text-muted); }
+
+.customer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.cust-card { background: var(--apple-surface); padding: 20px 12px; border-radius: var(--apple-radius); text-align: center; border: 1px solid var(--apple-border); box-shadow: var(--apple-shadow); position: relative; transition: transform 0.2s; }
+.cust-card:active { transform: scale(0.96); }
+.avatar { width: 68px; height: 68px; border-radius: 50%; background: var(--apple-input-bg); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; overflow: hidden; border: 1px solid var(--apple-border); position: relative;}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.cust-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.cust-phone { font-size: 12px; color: var(--apple-text-muted); margin-bottom: 10px; }
+.cust-due { font-size: 13px; font-weight: 600; color: var(--apple-red); }
+
+/* Bouncy Modal Animation */
+@keyframes bouncyModal {
+    0% { opacity: 0; transform: scale(0.85); }
+    70% { transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+.modal-content { background: var(--apple-surface); width: 100%; max-width: 420px; border-radius: 24px; padding: 24px; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border: 1px solid var(--apple-border); animation: bouncyModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.close-modal { position: absolute; top: 16px; right: 16px; background: var(--apple-input-bg); border: none; width: 32px; height: 32px; border-radius: 50%; color: var(--apple-text-muted); font-size: 20px; font-weight: 300;}
+.modal h2 { font-size: 20px; font-weight: 600; }
+.action-section { padding: 16px; border-radius: 16px; margin-bottom: 16px; }
+.due-bg { background: rgba(227, 0, 0, 0.04); border: 1px solid rgba(227, 0, 0, 0.1); }
+.deposit-bg { background: rgba(0, 166, 81, 0.04); border: 1px solid rgba(0, 166, 81, 0.1); }
+.section-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.full-width { grid-column: span 2; }
+.modal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--apple-border); }
+.footer-amount { font-size: 24px; font-weight: 700; }
+.clear-btn { width: 100%; margin-top: 20px; background: var(--apple-input-bg); color: var(--apple-text); }
+
+/* Avatar Upload Box */
+.avatar-upload-box { width: 84px; height: 84px; border-radius: 50%; background: var(--apple-input-bg); border: 1px dashed var(--apple-text-muted); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; flex-direction: column; overflow: hidden;}
+.avatar-upload-box img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Mobile Specific Tweaks */
+@media (max-width: 600px) {
+    .stats-container { gap: 10px; }
+    .stat-card { padding: 16px; }
+    .stat-amount { font-size: 24px; }
+    .input-group { flex-direction: column; gap: 10px; }
+    .input-group input, .input-group button { width: 100%; }
+    .customer-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .modal-grid { grid-template-columns: 1fr; }
+    .modal-grid input, .modal-grid button { grid-column: span 1 !important; }
+}
